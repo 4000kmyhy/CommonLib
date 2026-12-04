@@ -60,15 +60,17 @@ fun SimpleSlider(
     thumbSize: Dp = 20.dp,
     trackHeight: Dp = 4.dp
 ) {
+    val state = remember(steps, valueRange) { SliderState(value, steps, valueRange) }
+    state.value = value
+
     Slider(
-        value = value,
+        state = state,
         onValueChange = onValueChange,
         modifier = modifier.requiredHeight(trackHeight),
         enabled = enabled,
         onValueChangeFinished = onValueChangeFinished,
         colors = colors,
         interactionSource = interactionSource,
-        steps = steps,
         thumb = {
             MySliderDefaults.Thumb(
                 interactionSource = interactionSource,
@@ -85,7 +87,8 @@ fun SimpleSlider(
                 trackHeight = trackHeight
             )
         },
-        valueRange = valueRange
+//        steps = steps,
+//        valueRange = valueRange
     )
 }
 
@@ -196,11 +199,11 @@ object MySliderDefaults {
                 stepsToTickFractions(sliderState.steps),
                 0f,
                 calcFraction(
-                    sliderState.valueRange.start,
-                    sliderState.valueRange.endInclusive,
+                    sliderState.trackRange.start,
+                    sliderState.trackRange.endInclusive,
                     sliderState.value.coerceIn(
-                        sliderState.valueRange.start,
-                        sliderState.valueRange.endInclusive
+                        sliderState.trackRange.start,
+                        sliderState.trackRange.endInclusive
                     )
                 ),
                 inactiveTrackColor,

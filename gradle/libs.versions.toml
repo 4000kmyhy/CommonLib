@@ -1,10 +1,10 @@
 [versions]
-#version
-compileSdk = "36"
+#version todo 更新时jitpack环境可能不兼容
+compileSdk = "37"
 minSdk = "24"
 targetSdk = "36"
 
-agp = "8.13.2"
+agp = "9.3.3"
 kotlin = "2.2.0"
 
 appcompat = "1.7.1"
@@ -20,7 +20,7 @@ lifecycleProcess = "2.10.0"
 
 #compose
 activityCompose = "1.13.0"
-composeBom = "2026.06.01"
+composeBom = "2026.11.01"
 constraintlayoutCompose = "1.1.1"
 coilCompose = "2.7.0"
 androidxNavigation = "2.9.8"
